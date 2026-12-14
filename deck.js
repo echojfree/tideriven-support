@@ -61,3 +61,56 @@ el('score').addEventListener('input',settle)
 el('score').addEventListener('submit',e=>e.preventDefault())
 settle()
 
+// A self-contained practice exercise. Only the order of taps matters.
+const practice=el('practice')
+if(practice){
+  const empty=()=>({taps:0,hand:[],locks:[]})
+  const history=[empty()]
+  const names=['第一锁','第二锁','第三锁']
+  const spell=hand=>hand.length!==2?'':hand[0]!==hand[1]?'引雷':hand[0]==='斩'?'剑雨':'鲸跃'
+  function cue(state){
+    const {hand,locks,taps}=state
+    if(locks.length===3){
+      const kinds=new Set(locks).size
+      if(kinds!==3)return '破完三锁，用了'+kinds+'种绝招。退一步，换个组合试试。'
+      return taps===5?'五次借招，三式齐了！进游戏后记得横移接灯。':'三式齐了！下次把剑雨放在前两锁，能少借一招。'
+    }
+    if(!hand.length)return locks.length?'还有'+(3-locks.length)+'道锁，换个组合试试。':'试试连点两次「斩」。'
+    if(hand.length===1)return hand[0]==='闪'?'再闪一次能用鲸跃，换斩能用引雷。':locks.at(-1)==='剑雨'&&hand[0]==='斩'?'剑雨留一羽，补一次闪就能引雷。':'再斩一次能用剑雨，换闪能用引雷。'
+    return locks.includes(spell(hand))?'这招用过了，可以退一步换招。':'点「'+spell(hand)+'」破锁。'
+  }
+  function draw(){
+    const state=history.at(-1)
+    const {taps,hand,locks}=state
+    const ready=spell(hand)
+    const done=locks.length===3
+    Array.from(el('seals').children).forEach((node,i)=>{
+      node.textContent=locks[i]||names[i]
+      node.classList.toggle('lit',Boolean(locks[i]))
+      node.classList.toggle('current',i===locks.length)
+    })
+    el('hand').textContent=done?'借招 '+taps+' 次':hand.length?hand.join(' ＋ '):'待借招'
+    el('cut').disabled=el('dodge').disabled=done||!!ready
+    el('burst').disabled=!ready||done
+    el('burst').textContent=ready||'绝招'
+    el('cue').textContent=cue(state)
+    el('undo').disabled=history.length===1
+  }
+  for(const [button,action] of [['cut','斩'],['dodge','闪'],['burst','破锁']]){
+    el(button).onclick=()=>{
+      const {taps,hand,locks}=history.at(-1)
+      if(locks.length===3)return
+      if(action==='破锁'){
+        const name=spell(hand)
+        if(!name)return
+        history.push({taps,hand:name==='剑雨'&&locks.length<2?['斩']:[],locks:[...locks,name]})
+      }else if(hand.length<2)history.push({taps:taps+1,hand:[...hand,action],locks})
+      draw()
+    }
+  }
+  el('restart').onclick=()=>{history.length=1;draw()}
+  el('undo').onclick=()=>{if(history.length>1)history.pop();draw()}
+  draw()
+  practice.hidden=false
+}
+
