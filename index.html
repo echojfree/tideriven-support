@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="六座渡口，六封家书。看看如何借潮破锁、和好友一起竞渡。"><title>断澜行 · TIDERIVEN</title>
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#061821">
+<meta property="og:image" content="https://echojfree.github.io/tideriven-support/art/share.jpg"><meta property="og:title" content="断澜行 · TIDERIVEN"><meta property="og:description" content="六座渡口，六封家书。看看如何借潮破锁、和好友一起竞渡。"><meta property="og:type" content="website"><meta property="og:url" content="https://echojfree.github.io/tideriven-support/">
+<link rel="canonical" href="https://echojfree.github.io/tideriven-support/"><link rel="stylesheet" href="main.css"><link rel="icon" href="art/icon.png"><link rel="apple-touch-icon" href="art/icon.png"></head><body class="home">
+<header><div class="wrap"><a class="brand" href="index.html" aria-label="断澜行首页"><img src="art/icon.png" alt="" width="41" height="41"><span>TIDERIVEN</span></a><nav aria-label="站内导航"><a href="index.html" aria-current="page">玩法</a><a href="support.html">支持</a><a href="privacy.html">隐私</a></nav></div></header>
+<main><section class="cover"><div class="wrap">
+<h1><img src="art/title.webp" alt="断澜行"></h1>
+<p>借两招，破一锁。<br>这一程，和谁一起渡？</p>
+<div class="actions"><a href="preview.mp4" class="btn" id="watch"><span aria-hidden="true">▶</span> 观看演示 · 29 秒</a><a href="#versus">双人竞渡 ↓</a></div>
+</div></section>
+<dialog id="film" aria-label="断澜行玩法演示"><button type="button" id="close">关闭 ×</button><video id="movie" src="preview.mp4" playsinline preload="none" poster="art/race.webp" aria-label="游戏演示，只有背景音乐和游戏音效">请直接打开<a href="preview.mp4">演示视频</a>。</video><div id="controls"><button type="button" id="play">播放</button><span id="clock">0:00</span><input id="seek" aria-label="播放位置" type="range" min="0" max="30" value="0" step="0.1"><button type="button" id="sound">静音</button></div></dialog>
+<div class="wrap lead"><h2>六座渡口，六封家书。</h2><p>海上的灯一夜熄灭，妹妹阿澜只留下一条红绫。踏浪穿过火幕、倒影与雷阵，解开守护兽的锁链。下一封信，藏在你带回的灯里。</p></div>
+<section class="band"><div class="wrap pair"><div><div class="kicker">01　/　借潮远航</div>
+<h2>把来招变成绝招</h2><p>金圈亮起，用斩或闪借招。紫浪只能用闪。接住两招后，点亮起的绝招破锁。选一组，看看有什么不同。</p>
+<div class="tabbar" role="group" aria-label="选择两次出招"><button type="button" aria-pressed="true">斩 ＋ 斩</button><button type="button" aria-pressed="false">闪 ＋ 闪</button><button type="button" aria-pressed="false">斩 ＋ 闪</button></div>
+<div id="detail" aria-live="polite"><h3 id="skill">剑雨</h3><p id="explain">破锁后留一羽。下一阵接住一招，又能出手。金环还得自己穿过。</p></div></div>
+<div class="picture"><img id="screen" src="art/rain.webp" width="1360" height="629" alt="游戏画面 · 剑雨"><div class="caption">借潮远航　/　游戏画面</div></div></div></section>
+<section id="versus" class="wrap pair reverse"><div><div class="kicker">02　/　双人竞渡</div>
+<h2>一人开房，另一人扫码</h2><p>两台设备连上同一个可信 Wi-Fi。房主选好航线，朋友用系统相机扫码，在浏览器里就能加入。赛道和来招都一样，各凭本事接灯。</p><p>想比个尽兴，就选「先赢两局」。只有一台手机？选「同机轮流赛」，第二个人能和第一个人的身影并肩跑。</p><a href="support.html#race">联机与判胜规则 →</a></div>
+<div class="picture"><img loading="lazy" src="art/race.webp" width="1360" height="626" alt="白衣和紫衣两位玩家并肩越过海面"><div class="caption">云岫渡　/　iOS 模拟器联机画面</div></div></section>
+<section class="section duel" id="challenge"><div class="wrap">
+<div class="intro"><div class="kicker">03　/　云岫渡挑战</div><h2>快一秒，就赢了吗？</h2>
+<p>两人都到岸后，每漏一盏灯加两秒，差距不超过 0.1 秒算平局。下方是顺流第一关的例子。改改用时和漏灯数，看看谁赢。</p></div>
+<form class="play" id="score"><div class="row" aria-hidden="true"><span>玩家</span><span>用时（秒）</span><span>漏灯</span><span style="text-align:right">总秒数</span></div>
+<div class="row"><span>白衣</span><input aria-label="白衣用时，单位秒" type="number" min="1" max="90" step="0.01" value="22" id="time1"><select aria-label="白衣漏灯数" id="lost1"><option value="0">0 盏</option><option value="1" selected>1 盏</option><option value="2">2 盏</option><option value="3">3 盏</option></select><strong id="total1"></strong></div>
+<div class="row"><span>紫衣</span><input aria-label="紫衣用时，单位秒" type="number" min="1" max="90" step="0.01" value="23" id="time2"><select aria-label="紫衣漏灯数" id="lost2"><option value="0" selected>0 盏</option><option value="1">1 盏</option><option value="2">2 盏</option><option value="3">3 盏</option></select><strong id="total2"></strong></div>
+<output id="winner" for="time1 lost1 time2 lost2" aria-live="polite"></output>
+<small class="caption">成绩只在此页计算。页面关闭后不会保存。</small></form></div></section>
+<section class="wrap end section"><div><div class="kicker">04　/　渡口灯书</div><h2>三式全用，三灯全收。</h2><p>第一关试试先出剑雨，再接一闪引雷，最后用鲸跃。带回三盏灯，拆开阿澜的第一封信。</p></div><a class="btn outline" href="support.html">打开玩家指南 →</a></section>
+<script src="deck.js" defer></script>
+</main>
+<footer><div class="wrap"><span>断澜行　/　TIDERIVEN　·　1.1</span><nav aria-label="站内导航"><a href="index.html" aria-current="page">玩法</a><a href="support.html">支持</a><a href="privacy.html">隐私</a></nav></div></footer>
+</body></html>

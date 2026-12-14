@@ -1,0 +1,36 @@
+name: 断澜行 · 意见与故障反馈
+description: Share a suggestion or report a technical problem. This report is public.
+title: "[断澜行] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        此页面公开。请勿填写真实姓名、邮箱、手机号、任何账号或 IP 地址。请勿上传房间码和可识别个人的信息。
+        Reports are public. Never post personal data, network addresses or invitation codes.
+  - type: dropdown
+    id: area
+    attributes:
+      label: 遇到问题的环节 / Topic
+      options:
+        - 初次启动 / Launch
+        - 借潮远航 / Journey
+        - 经典航程 / Classic
+        - 双人竞渡 / Multiplayer
+        - 声音 / Audio
+        - 存档 / Progress
+        - 其他建议 / Feedback
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 设备型号、系统与游戏版本 / Device and versions
+      placeholder: iPhone · iOS · 1.1.0
+  - type: textarea
+    id: description
+    attributes:
+      label: 发生了什么？如何重现？ / What happened? How can we reproduce it?
+      description: 请仅描述游戏现象和操作步骤。Please describe gameplay only.
+    validations:
+      required: true
+
