@@ -144,3 +144,22 @@ details p{margin:12px 0 2px}
 @media(max-width:370px){.brand span{display:none}.row{font-size:13px}.actions{gap:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+
+.cover .wordmark{font:500 clamp(54px,9vw,122px)/1.1 Georgia,serif;color:var(--ink);letter-spacing:-.045em;width:auto;margin:0 0 .16em;text-shadow:0 2px 20px #021620}
+.cover .availability{max-width:34rem;background:#031822e0;border-left:2px solid var(--amber);text-wrap:pretty;padding:12px 16px}
+.terms{max-width:820px;padding:42px 0 24px;border-bottom:1px solid var(--line)}
+.terms h2{font-size:clamp(24px,3vw,34px);color:var(--amber)}
+.home header{background:linear-gradient(#03141df7,#03141d9e 76%,transparent)}
+.cover .wordmark,.cover p,.cover .actions a:not(.btn){text-shadow:0 1px 8px #00141b,0 1px 14px #00141b}
+:lang(en) .cover p{letter-spacing:0}
+@media(max-width:600px){.cover:before{background:linear-gradient(0deg,var(--water),#04151ecd 40%,#02192663 72%,transparent 84%)}}
+
+:lang(en) .cover .actions a:not(.btn){background:#021822cf;padding:9px 13px}
+@media(max-width:480px){
+ header .wrap,footer .wrap{flex-wrap:wrap;justify-content:center;gap:0 18px;padding:6px 0}
+ nav{gap:12px}
+ .brand{min-height:40px}
+ .brand span{display:inline}
+ .cover{padding-top:120px}
+ .cover .availability{font-size:14px}
+}
